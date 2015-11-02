@@ -10,5 +10,5 @@ Welcome to the Cap-PHP-library wiki!
 
 This library requires: Apache, PHP, JavaScript
 
-Cap-Creator
-Cap-Converter
+*[[Cap-Creator]]
+*[[Cap-Converter]]
