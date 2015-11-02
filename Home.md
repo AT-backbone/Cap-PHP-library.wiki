@@ -7,6 +7,7 @@ Welcome to the Cap-PHP-library wiki!
 * which plan to create their own CAP Transfer Software
 * to create alerts in cap format
 * to test the application-specific standards without knowledge about cap-syntax and cap-profile
+* which already get cap files and want to change (convert) same content automatically
 
 This library requires: Apache, PHP, JavaScript
 
