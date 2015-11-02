@@ -1,4 +1,4 @@
-Welcome to the Cap-PHP-library wiki!
+Welcome to the Cap-PHP-library wiki, the PHP application to handle the common alerting protocol!
 
 ## Target group:
 
