@@ -14,7 +14,3 @@ The PHP-Application to handle the
 * which already get cap files and want to change (convert) same content automatically
 
 This library requires: Apache, PHP, JavaScript
-
-[[Cap-Creator]]
-
-[[Cap-Converter]]
