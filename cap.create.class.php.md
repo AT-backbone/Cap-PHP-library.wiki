@@ -44,7 +44,7 @@ object CAP_Class([array $post, bool $class])
 				array $geocode 	// <geocode><valueName>valueName</valueName>  <value>value</value></geocode> -> valueName: NUTS2 value: AT12
 
 		/* Methoden */
-		none buildCap()
+		none [buildCap()](CAP_Class::buildCap)
 		none buildCap_from_read($cap)
 		str createFile()
 		array Debug()
