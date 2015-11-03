@@ -1,6 +1,6 @@
 object CAP_Class([array $post, bool $class])
- /* Eigenschaften */
- var $output = "CAP"; // CAP / XML
+                /* Eigenschaften */
+                var $output = "CAP"; // CAP / XML
 		var $cap = "";
 		var $destination = "source/cap";
 		var $debug = "";
