@@ -1,6 +1,6 @@
 ===Beschreibung===
 <source lang=php>
-none Debug()
+array Debug()
 </source>
 
 Beendet das Skript und gibt aus dem Debug-Log den Inhalt aus
@@ -9,4 +9,4 @@ Beendet das Skript und gibt aus dem Debug-Log den Inhalt aus
 keine Parameter
 
 ===Rückgabewerte===
-keine Rückgabewerte
+Gibt ein Array mit dem Inhalt des Debug-Logs zurück.
