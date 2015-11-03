@@ -42,3 +42,9 @@ object CAP_Class([array $post, bool $class])
 				array $polygon	// The paired values of points defining a polygon that delineates the affected area of the alert message 
 				array $circle	// The paired values of a point and radius delineating the affected area of the alert message
 				array $geocode 	// <geocode><valueName>valueName</valueName>  <value>value</value></geocode> -> valueName: NUTS2 value: AT12
+
+		/* Methoden */
+		none buildCap()
+		none buildCap_from_read($cap)
+		str createFile()
+		array Debug()
