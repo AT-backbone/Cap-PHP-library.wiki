@@ -9,4 +9,4 @@ Beendet das Skript und gibt aus dem Debug-Log den Inhalt aus
 keine Parameter
 
 ===Rückgabewerte===
-Gibt ein Array mit dem Inhalt des Debug-Logs zurück.
+Gibt ein Array mit allen Klassenvariablen zurück.
