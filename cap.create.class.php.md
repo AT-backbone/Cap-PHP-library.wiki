@@ -50,6 +50,6 @@ object CAP_Class([array $post, bool $class])
 		array Debug()
 
 [[CAP_Class:buildCap]]
-[[CAP_Class:buildCap_from_read]]
-[[CAP_Class:createFile]]
-[[CAP_Class:Debug]]
+<br>[[CAP_Class:buildCap_from_read]]
+<br>[[CAP_Class:createFile]]
+<br>[[CAP_Class:Debug]]
