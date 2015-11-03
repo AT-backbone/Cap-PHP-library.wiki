@@ -1,3 +1,4 @@
+<source lang=php>
 object CAP_Class([array $post, bool $class])
 		
 		/* Eigenschaften */
@@ -48,7 +49,7 @@ object CAP_Class([array $post, bool $class])
 		none buildCap_from_read($cap)
 		str createFile()
 		array Debug()
-
+</source>
 [[CAP_Class:buildCap]]
 <br>[[CAP_Class:buildCap_from_read]]
 <br>[[CAP_Class:createFile]]
