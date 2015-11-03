@@ -1,12 +1,12 @@
-####Beschreibung
+===Beschreibung===
 <source lang=php>
 none Debug()
 </source>
 
 Beendet das Skript und gibt aus dem Debug-Log den Inhalt aus
 
-####Parameter-Liste
+===Parameter-Liste===
 keine Parameter
 
-####Rückgabewerte
+===Rückgabewerte===
 keine Rückgabewerte
