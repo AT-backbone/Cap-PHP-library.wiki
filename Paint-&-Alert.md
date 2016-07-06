@@ -1,5 +1,6 @@
-=Paint and Alert Application=
-==Introduction==
+# Paint and Alert Application
+## Introduction
+
 The new addition to the Cap-PHP-Library, '''Paint and Alert''', was developed for Meteorological Forecast-Institutes without softwaredevelopement.
 
 ;The Cap-PHP-Library was extended so that...
@@ -25,7 +26,7 @@ and in addition:
 
 [[File:PaintandAlert.png|1024px|thumb|left|fig. 1 The Paint and Alert Interface]]
 
-==The Logic - First steps==
+## The Logic - First steps
 
 The application utilizes a "multiple ways" usability concept. For the purpose of simplicity we will show a single way of logical sequence:
 
@@ -46,7 +47,7 @@ There are three possible warnings per area in the Processlist. A new warning can
 The newly created and modified warnings can be sent to Meteoalarm via the submit-button, once all necessary forms have been filled.
 If there are leftover white areas for the selected day you are asked, whether you want to (de)warn these areas green.
 
-==Add new warnings==
+Add new warnings
 
 First the type is selected in the '''Awareness Toolbox'''. After the type is selected a menu opens that offers the available levels (colors).
 With the selected level you can click on areas to create a new warning in that area with the chosen type and level. The new warning is displayed in the Processlist.
@@ -66,7 +67,7 @@ File:paintandalartauswhal5.png| fig. 6 - Adding a warntext to the active warning
 </gallery>
 
 
-==Sending warnings to Meteoalarm==
+## Sending warnings to Meteoalarm
 
 :On the right in the actionbar is the '''Submit-button'''
 :The Submit-button starts the transfer of the with "Paint and Alert" modified and created warnings to Meteolarm and inquires whether the remaining areas, without warnings, should be (de)warned green.
