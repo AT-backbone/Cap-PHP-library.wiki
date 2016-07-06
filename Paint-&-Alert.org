@@ -24,7 +24,7 @@ and in addition:
 * and the '''Actionbar''' (at the bottom)
 
 [[file:https://github.com/AT-backbone/Cap-PHP-library/blob/1.2/doc/img/PaintandAlert_EN.png]]
-
+[[https://github.com/AT-backbone/Cap-PHP-library/blob/1.2/doc/img/PaintandAlert_EN.png]]
 
 ===The Logic - First steps===
 
