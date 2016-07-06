@@ -24,7 +24,7 @@ and in addition:
 * and the '''Actionbar''' (at the bottom)
 
 [[File:PaintandAlert.png|1024px|thumb|left|fig. 1 The Paint and Alert Interface]]
-
+![Alert](img/alerten.png?raw=true "Alert")
 ===The Logic - First steps===
 
 The application utilizes a "multiple ways" usability concept. For the purpose of simplicity we will show a single way of logical sequence:
