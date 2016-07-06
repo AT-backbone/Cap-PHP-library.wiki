@@ -23,7 +23,7 @@ and in addition:
 * the '''Warningsdetails''' (on the left)
 * and the '''Actionbar''' (at the bottom)
 
-[[file:https://github.com/AT-backbone/Cap-PHP-library/doc/img/paintandalert_EN.png]]
+[[file:https://github.com/AT-backbone/Cap-PHP-library/blob/1.2/doc/img/PaintandAlert_EN.png]]
 
 
 ===The Logic - First steps===
