@@ -1,1 +1,1 @@
-test
+Special ... with additional meteoalarm.eu webservice functions (www.meteoalarm.eu)
