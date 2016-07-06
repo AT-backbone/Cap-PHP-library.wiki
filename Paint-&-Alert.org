@@ -12,16 +12,16 @@ The visual interface eases the input and saves a lot of hassle with the necessit
 
 The shown country is configured via the ISO code in the configuration page. The map (a SVG-map), the awarenesstypes and the awarenesslevels are imported from the Meteoalarm-server based on the selected country and the users permissions on Meteoalarm.
 
-;The interface includes three toolboxes
-* *Awarenesstoolbox* (with the possible types and levels)
-* *Meteoalarm toolbox* (to retrieve warnings from meteoalarm)
-* *Map Toolbox* (on the left next to the Processlist - with the functions to undo, re-undo and reset of the mapselection)
+*The interface includes three toolboxes*
+*Awarenesstoolbox* (with the possible types and levels)
+*Meteoalarm toolbox* (to retrieve warnings from meteoalarm)
+*Map Toolbox* (on the left next to the Processlist - with the functions to undo, re-undo and reset of the mapselection)
 
 and in addition:
-* the *Map* 
-* the *Processlist* (on the right)
-* the *Warningsdetails* (on the left)
-* and the *Actionbar* (at the bottom)
+the *Map* 
+the *Processlist* (on the right)
+the *Warningsdetails* (on the left)
+and the *Actionbar* (at the bottom)
 
 [[https://github.com/AT-backbone/Cap-PHP-library/blob/1.2/doc/img/PaintandAlert_EN.png]]
 
