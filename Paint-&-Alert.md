@@ -5,7 +5,7 @@ The new addition to the Cap-PHP-Library, **Paint and Alert**, was developed for 
 
 **The Cap-PHP-Library was extended so that...**
 > a user which is logged in to the Meteoalarm webservice
->and has the permissions to warn a certain country via CAP-Import
+> and has the permissions to warn a certain country via CAP-Import
  ... is shown an additional application called Paint and Alert in the menu.
 
 The visual interface eases the input and saves a lot of hassle with the necessities of the Cap-Standard. We spare the user every setting that is not absolutely necessary.
