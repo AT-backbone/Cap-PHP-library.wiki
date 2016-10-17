@@ -1,0 +1,214 @@
+==resourceBlock==
+
+The resourceBlock Class initializes the resource part of a CAP
+
+(1) Refers to an additional file with supplemental information related to this <info> element; e.g., an image or audio file.
+(2) Multiple instances MAY occur within an <info> block.
+
+<source lang="php">
+  var $resourceDesc;
+  var $mimeType;
+  var $size;
+  var $uri;
+  var $derefUri;
+  var $digest;
+</source>
+<source lang="php">
+  $resource = $info->addResource();
+</source>
+
+===getResourceDesc()===
+
+returns the ResourceDesc
+
+<pre>
+The text describing the type and content of the resource file (REQUIRED)
+</pre>
+<pre>
+The human-readable text describing the type and content, such as “map” or “photo”, of the resource file.
+</pre>
+
+<source lang="php">
+  $resource->getResourceDesc();
+</source>
+
+===setResourceDesc($val)===
+
+sets the value of the ResourceDesc
+
+<pre>
+The text describing the type and content of the resource file (REQUIRED)
+</pre>
+<pre>
+The human-readable text describing the type and content, such as “map” or “photo”, of the resource file.
+</pre>
+
+<source lang="php">
+  $resource->setResourceDesc('RESOURCE_DESC');
+</source>
+
+===getMimeType()===
+
+returns the MimeType
+
+<pre>
+The identifier of the MIME content type and sub-type describing the resource file (REQUIRED)
+</pre>
+<pre>
+MIME content type and sub-type as described in [RFC 2046]. 
+(As of this document, the current IANA registered MIME types are listed at http://www.iana.org/assignments/media-types/)
+</pre>
+
+<source lang="php">
+  $resource->getMimeType();
+</source>
+
+===setMimeType($val)===
+
+sets the value of the MimeType
+
+<pre>
+The identifier of the MIME content type and sub-type describing the resource file (REQUIRED)
+</pre>
+<pre>
+MIME content type and sub-type as described in [RFC 2046]. 
+(As of this document, the current IANA registered MIME types are listed at http://www.iana.org/assignments/media-types/)
+</pre>
+
+<source lang="php">
+  $resource->setMimeType('MIME_TYPE');
+</source>
+
+===getSize()===
+
+returns the Size
+
+<pre>
+The integer indicating the size of the resource file (OPTIONAL)
+</pre>
+<pre>
+(1)   Approximate size of the resource file in bytes.
+(2)   For <uri> based resources, <size> SHOULD be included if available.
+</pre>
+
+<source lang="php">
+  $resource->getSize();
+</source>
+
+===setSize($val)===
+
+sets the value of the Size
+
+<pre>
+The integer indicating the size of the resource file (OPTIONAL)
+</pre>
+<pre>
+(1)   Approximate size of the resource file in bytes.
+(2)   For <uri> based resources, <size> SHOULD be included if available.
+</pre>
+
+<source lang="php">
+  $resource->setSize(INT_SIZE);
+</source>
+
+===getUri()===
+
+returns the Uri
+
+<pre>
+The identifier of the hyperlink for the resource file (OPTIONAL
+</pre>
+<pre>
+A full absolute URI, typically a Uniform Resource Locator that can be used to retrieve the resource over the Internet
+OR
+a relative URI to name the content of a <derefUri> element if one is present in this resource block.
+</pre>
+
+<source lang="php">
+  $resource->getUri();
+</source>
+
+===setUri($val)===
+
+sets the value of the Uri
+
+<pre>
+The identifier of the hyperlink for the resource file (OPTIONAL
+</pre>
+<pre>
+A full absolute URI, typically a Uniform Resource Locator that can be used to retrieve the resource over the Internet
+OR
+a relative URI to name the content of a <derefUri> element if one is present in this resource block.
+</pre>
+
+<source lang="php">
+  $resource->setUri('URI');
+</source>
+
+===getDerefUri()===
+
+returns the DerefUri
+
+<pre>
+The base-64 encoded data content of the resource file (CONDITIONAL)
+</pre>
+<pre>
+(1) MAY be used either with or instead of the <uri> element in messages transmitted over one-way (e.g., broadcast) data links where retrieval of a resource via a URI is not feasible.
+(2) Clients intended for use with one-way data links MUST support this element.
+(3) This element MUST NOT be used unless the sender is certain that all direct clients are capable of processing it.
+(4) If messages including this element are forwarded onto a two-way network, the forwarder MUST strip the <derefUri> element and SHOULD extract the file contents and provide a <uri> link to a retrievable version of the file.
+(5) Providers of one-way data links MAY enforce additional restrictions on the use of this element, including message-size limits and restrictions regarding file types.
+</pre>
+
+<source lang="php">
+  $resource->getDerefUri();
+</source>
+
+===setDerefUri($val)===
+
+sets the value of the DerefUri
+
+<pre>
+The base-64 encoded data content of the resource file (CONDITIONAL)
+</pre>
+<pre>
+(1) MAY be used either with or instead of the <uri> element in messages transmitted over one-way (e.g., broadcast) data links where retrieval of a resource via a URI is not feasible.
+(2) Clients intended for use with one-way data links MUST support this element.
+(3) This element MUST NOT be used unless the sender is certain that all direct clients are capable of processing it.
+(4) If messages including this element are forwarded onto a two-way network, the forwarder MUST strip the <derefUri> element and SHOULD extract the file contents and provide a <uri> link to a retrievable version of the file.
+(5) Providers of one-way data links MAY enforce additional restrictions on the use of this element, including message-size limits and restrictions regarding file types.
+</pre>
+
+<source lang="php">
+  $resource->setDerefUri('DEREF_URI');
+</source>
+
+===getDigest()===
+
+returns the Digest
+
+<pre>
+The code representing the digital digest (“hash”) computed from the resource file (OPTIONAL)
+</pre>
+<pre>
+Calculated using the Secure Hash Algorithm (SHA-1) per [FIPS 180-2].
+</pre>
+
+<source lang="php">
+  $resource->getDigest();
+</source>
+
+===setDigest($val)===
+
+sets the value of the Digest
+
+<pre>
+The code representing the digital digest (“hash”) computed from the resource file (OPTIONAL)
+</pre>
+<pre>
+Calculated using the Secure Hash Algorithm (SHA-1) per [FIPS 180-2].
+</pre>
+
+<source lang="php">
+  $resource->setDigest('DIGEST');
+</source>
