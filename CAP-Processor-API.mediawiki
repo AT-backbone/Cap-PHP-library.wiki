@@ -23,19 +23,19 @@ The CAP Processor class is separated in alert, info, resource, area parts
 
 ===alertBlock===
 
-[[CAP_Processor_alert]]
+[[CAP Processor alert]]
 
 ===infoBlock===
 
-[[CAP_Processor_info]]
+[[CAP Processor info]]
 
 ===resourceBlock===
 
-[[CAP_Processor_resource]]
+[[CAP Processor resource]]
 
 ===areaBlock===
 
-[[CAP_Processor_area]]
+[[CAP Processor area]]
 
 ==Make a Test CAP==
 
