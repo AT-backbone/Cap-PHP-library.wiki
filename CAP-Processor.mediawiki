@@ -1,0 +1,1874 @@
+=CAP Processor API Documentation=
+
+==Info==
+
+The Cap Processor Class is located in the “lib” folder of the CAP PHP Library and is named:
+'''cap.class.php'''
+
+To implement the Cap Processor class you have to '''require''' it:
+<source lang="php">
+	require_once 'PATH_TO_LIB/cap.class.php';
+</source>
+
+After this initialize the class:
+<source lang="php">
+	$cap = new CapProcessor();
+</source>
+
+Now you can use the Cap Processor Class with the instance '''<nowiki>$cap</nowiki>'''.
+
+==Make a Test CAP==
+
+To make a Test CAP simply use this short code:
+
+NOTE: use the parameter '''false''' to not stop the execution of the program
+<source lang="php">
+$cap = new CapProcessor();
+$cap->makeTestCAP(false);
+</source>
+
+Now you can edit and test it with the CapProcessor
+
+==Edit a CAP==
+
+To change the CAP content of a specific tag you can use this short code:
+
+<source lang="php">
+  
+// in OOP
+  $cap = new CapProcessor();
+  $cap->makeTestCAP(false);
+
+  $alert  = $cap->getAlert(0);
+  $info   = $alert->getInfo(0);
+  $area   = $info->getArea(0);
+  $area->setAreaDesc('Changed Area DESC');
+
+// or in PP
+  $cap->alert[0]->info[0]->area[0]->setAreaDesc('Changed Area DESC'); // change event Procedural
+</source>
+
+==Read a CAP==
+
+To read a CAP xml file, array or string you can use this short code:
+
+With a file:
+<source lang="php">
+  $cap = new CapProcessor();
+  $cap->readCap("CAP_PATH/CAP_NAME");
+
+  // make changes
+  $alert  = $cap->getAlert(0);
+  $info   = $alert->getInfo(0);
+  $area   = $info->getArea(0);
+  $area->setAreaDesc('Changed Area DESC');
+</source>
+
+Without a file:
+<source lang="php">
+  $cap = new CapProcessor();
+  $cap->readCap("PUT_HERE_CAP_XML_CONTEND");
+
+  // make changes
+  $alert  = $cap->getAlert(0);
+  $info   = $alert->getInfo(0);
+  $area   = $info->getArea(0);
+  $area->setAreaDesc('Changed Area DESC');
+</source>
+
+==Build and save a CAP==
+
+To build or save a CAP you can use this short code:
+
+<source lang="php">
+  $cap = new CapProcessor();
+  $cap->makeTestCAP(false); // debug = false
+
+  $cap->buildCap(); // returns a XML string
+  $cap->saveCap('CAP_NAME'); // returns the destination of the new cap file
+</source>
+
+==The CapProcessor class==
+Implement the CapProcessor class
+<source lang="php">
+  require_once 'cap.class.php';
+</source>
+
+Make a instanz of the class
+<source lang="php">
+  $cap = new CapProcessor();
+</source>
+
+The Constructor of the class:
+
+'''output''': the destination where files should be written (default: output)
+
+'''cap_mime''': the mime type of the cap (default: xml)
+
+<source lang="php">
+  $cap = new CapProcessor($output = "output", $cap_mime = "xml")
+</source>
+
+===getAlert($index = 0)===
+
+returns the cap alertBlock class at the given index
+<source lang="php">
+  $cap->getAlert();
+</source>
+
+===setAlert($index = false)===
+
+create a new alertBlock instanz at the given index
+
+this will create a new alert block part of the cap
+<source lang="php">
+  $cap->setAlert();
+</source>
+
+===addAlert($index = false)===
+
+redirect of [[CAP_Processor#setAlert($index = false)|setAlert()]]
+
+<source lang="php">
+  $cap->addAlert();
+</source>
+
+===buildCap($index = false)===
+
+returns a Cap alert in xml format from the given index
+<source lang="php">
+  $cap->buildCap();
+</source>
+
+===saveCap($name = '',$index = false)===
+
+This method will save the result of the [[CAP_Processor#buildCap($index = false)|buildCap()]] to a file
+
+$name: if empty the identifier of the alertBlock will be used as name
+$index: declares the use of with alertBlock to use (default: 0)
+
+<source lang="php">
+  $cap->saveCap();
+</source>
+
+===readCap($destination)===
+
+Read a Cap into the Class
+
+$destination: the path of the file to read or direct xml string input
+
+<source lang="php">
+  $cap->readCap('PATH_OF_FILE');
+</source>
+<source lang="php">
+  $cap->readCap('XML_STRING');
+</source>
+
+===makeTestCAP($debug = true)===
+
+Creates a complete test CAP
+
+$debug: if true execution will stop after creating the test CAP and print it.
+
+<source lang="php">
+  $cap->makeTestCAP();
+</source>
+
+===debug($debug_val)===
+
+if $cap->debug is true this method will stop the execution and prints the given value
+
+$debug_val: the value to print
+
+<source lang="php">
+  $cap->debug('ARRAY_OR_STRING');
+</source>
+
+==alertBlock==
+
+The alertBlock Class initializes the alert part of a CAP
+
+Variables:
+<source lang="php">
+  $alert->identifier; // WMO Organisation ID green -> Your Country ISO Code -> Your File Date/Time "YYMMDDHHMMSS" -> your warning ID (CHAR max Len: 20 / special characters are not allowed only a-Z 0-9 and "_") -> 2.49.0.3.0.AT.150112080000.52550478
+  $alert->sender; // link to Homepage Guaranteed by assigner to be unique globally
+  $alert->sent; // <yyyy>-<MM>-<dd>T<HH>:<mm>:<ss>+<hour>:<min><P> Offset to UTC (e.g. CET: +01:00; CEST: +02:00) -> 2014-07-15T06:03:02+01:00
+  $alert->status; // Actual / Test / Exercise / System / Test / Draft
+  $alert->msgType; // Alert / Update / Cancel / Ack / Error
+  $alert->source;
+  $alert->scope; // Public / Restricted / Private
+  $alert->restriction;
+  $alert->addresses;
+  $alert->code = array();
+  $alert->note;
+  $alert->references; // web / identifier / sent [from the older Cap (only fore Update and Cancel)] -> http://www.zamg.ac.at/warnsys/public/aus_all.html,2.49.0.3.0.AT.150115080000.52550477,2015-01-08T10:05:02+01:00
+  $alert->incidents;
+  $alert->info = array();
+</source>
+
+<source lang="php">
+  $alert = $cap->addAlert();
+</source>
+
+===getIdentifier()===
+
+returns the identifier
+
+<pre>
+The identifier of the alert message (REQUIRED)
+(1)   A number or string uniquely identifying this message, assigned by the sender.
+(2)   MUST NOT include spaces, commas or restricted characters (< and &)
+</pre>
+
+<source lang="php">
+  $alert->getIdentifier();
+</source>
+
+===setIdentifier($val)===
+
+sets the value of the identifier
+
+<pre>
+The identifier of the alert message (REQUIRED)
+(1)   A number or string uniquely identifying this message, assigned by the sender.
+(2)   MUST NOT include spaces, commas or restricted characters (< and &)
+</pre>
+
+<source lang="php">
+  $alert->setIdentifier('IDENTIFIER');
+</source>
+
+===getSender()===
+
+returns the sender
+
+<pre>
+The identifier of the sender of the alert message (REQUIRED)
+(1)   Identifies the originator of this alert. Guaranteed by assigner to be unique globally; e.g., may be based on an Internet domain name.
+(2)   MUST NOT include spaces, commas or restricted characters (< and &).
+</pre>
+
+<source lang="php">
+  $alert->getSender();
+</source>
+
+===setSender($val)===
+
+sets the value of the sender
+
+<pre>
+The identifier of the sender of the alert message (REQUIRED)
+(1)   Identifies the originator of this alert. Guaranteed by assigner to be unique globally; e.g., may be based on an Internet domain name.
+(2)   MUST NOT include spaces, commas or restricted characters (< and &).
+</pre>
+
+<source lang="php">
+  $alert->setSender('SENDER');
+</source>
+
+===getSent()===
+
+returns the sent time
+
+<pre>
+The time and date of the origination of the alert message (REQUIRED)
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., "2002-05-24T16:49:00-07:00" for 24 May 2002 at 16:49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+</pre>
+
+<source lang="php">
+  $alert->getSender();
+</source>
+
+===setSent($val)===
+
+sets the value of the send time
+
+This method uses strtotime() to convert a given time string to the CAP DateTime
+
+posible values:
+  2002-05-24T16:49:00-07:00
+  24 May 2002 at 16:49 PDT
+  now + 1 day + 1 hour + 1 min + 1 sec
+<pre>
+The time and date of the origination of the alert message (REQUIRED)
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., "2002-05-24T16:49:00-07:00" for 24 May 2002 at 16:49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+</pre>
+
+<source lang="php">
+  $alert->setSent('2002-05-24T16:49:00-07:00');
+</source>
+
+===getStatus()===
+
+returns the status
+<pre>
+The code denoting the appropriate handling of the alert message (REQUIRED)
+  Actual - Actionable by all targeted recipients
+  Exercise - Actionable only by designated exercise participants; exercise identifier SHOULD appear in <note>
+  System - For messages that support alert network internal functions
+  Test - Technical testing only, all recipients disregard
+  Draft – A preliminary template or draft, not actionable in its current form
+</pre>
+<source lang="php">
+  $alert->getStatus();
+</source>
+
+===setStatus($val)===
+
+sets the value of the status
+
+This method will return false if not one of thes values is used:
+<pre>
+The code denoting the appropriate handling of the alert message (REQUIRED)
+  Actual - Actionable by all targeted recipients
+  Exercise - Actionable only by designated exercise participants; exercise identifier SHOULD appear in <note>
+  System - For messages that support alert network internal functions
+  Test - Technical testing only, all recipients disregard
+  Draft – A preliminary template or draft, not actionable in its current form
+</pre>
+<source lang="php">
+  $alert->setStatus('POS_VALUE');
+</source>
+
+===getMsgType()===
+
+returns the MsgType
+<pre>
+The code denoting the nature of the alert message (REQUIRED)
+  Alert - Initial information requiring attention by targeted recipients
+  Update - Updates and supercedes the earlier message(s) identified in <references>
+  Cancel - Cancels the earlier message(s) identified in <references>
+  Ack - Acknowledges receipt and acceptance of the message(s) identified in <references>
+  Error - Indicates rejection of the message(s) identified in <references>; explanation SHOULD appear in <note>
+</pre>
+<source lang="php">
+  $alert->getMsgType();
+</source>
+
+===setMsgType($val)===
+
+sets the value of the MsgType
+
+This method will return false if not one of thes values is used:
+<pre>
+The code denoting the nature of the alert message (REQUIRED)
+  Alert - Initial information requiring attention by targeted recipients
+  Update - Updates and supercedes the earlier message(s) identified in <references>
+  Cancel - Cancels the earlier message(s) identified in <references>
+  Ack - Acknowledges receipt and acceptance of the message(s) identified in <references>
+  Error - Indicates rejection of the message(s) identified in <references>; explanation SHOULD appear in <note>
+</pre>
+<source lang="php">
+  $alert->setMsgType('POS_VALUE');
+</source>
+
+===getSource()===
+
+returns the Source
+
+<pre>
+The text identifying the source of the alert message (OPTIONAL)
+The particular source of this alert; e.g., an operator or a specific device.
+</pre>
+
+<source lang="php">
+  $alert->getSource();
+</source>
+
+===setSource($val)===
+
+sets the value of the Source
+
+<pre>
+The text identifying the source of the alert message (OPTIONAL)
+The particular source of this alert; e.g., an operator or a specific device.
+</pre>
+
+<source lang="php">
+  $alert->setSource('SOURCE');
+</source>
+
+===getScope()===
+
+returns the Scope
+<pre>
+The code denoting the intended distribution of the alert message (REQUIRED)
+  Public - For general dissemination to unrestricted audiences
+  Restricted - For dissemination only to users with a known operational requirement (see <restriction>, below)
+  Private - For dissemination only to specified addresses (see <addresses>, below)
+</pre>
+<source lang="php">
+  $alert->getScope();
+</source>
+
+===setScope($val)===
+
+sets the value of the Scope
+
+This method will return false if not one of thes values is used:
+<pre>
+The code denoting the intended distribution of the alert message (REQUIRED)
+  Public - For general dissemination to unrestricted audiences
+  Restricted - For dissemination only to users with a known operational requirement (see <restriction>, below)
+  Private - For dissemination only to specified addresses (see <addresses>, below)
+</pre>
+<source lang="php">
+  $alert->setScope('POS_VALUE');
+</source>
+
+===getRestriction()===
+
+returns the Restriction
+
+<pre>
+The text describing the rule for limiting distribution of the restricted alert message (CONDITIONAL)
+Used when <scope> value is "Restricted".
+</pre>
+
+<source lang="php">
+  $alert->getSource();
+</source>
+
+===setRestriction($val)===
+
+sets the value of the Restriction
+
+<pre>
+The text describing the rule for limiting distribution of the restricted alert message (CONDITIONAL)
+Used when <scope> value is "Restricted".
+</pre>
+
+<source lang="php">
+  $alert->setRestriction('SOURCE');
+</source>
+
+===getAddresses()===
+
+returns the Addresses
+
+<pre>
+The group listing of intended recipients of the alert message (CONDITIONAL)
+(1)   Required when <scope> is “Private”, optional when <scope> is “Public” or “Restricted”.
+(2)   Each recipient SHALL be identified by an identifier or an address.
+(3)   Multiple space-delimited addresses MAY be included.  Addresses including whitespace MUST be enclosed in double-quotes.
+</pre>
+
+<source lang="php">
+  $alert->getAddresses();
+</source>
+
+===setAddresses($val)===
+
+sets the value of the Addresses
+
+<pre>
+The group listing of intended recipients of the alert message (CONDITIONAL)
+(1)   Required when <scope> is “Private”, optional when <scope> is “Public” or “Restricted”.
+(2)   Each recipient SHALL be identified by an identifier or an address.
+(3)   Multiple space-delimited addresses MAY be included.  Addresses including whitespace MUST be enclosed in double-quotes.
+</pre>
+
+<source lang="php">
+  $alert->setAddresses('ADDRESSES');
+</source>
+
+===getCode()===
+
+returns the Code
+
+<pre>
+The code denoting the special handling of the alert message (OPTIONAL)
+(1)   Any user-defined flag or special code used to flag the alert message for special handling.
+(2)   Multiple instances MAY occur.
+</pre>
+
+<source lang="php">
+  $alert->getCode();
+</source>
+
+===setCode($val, $index = false)===
+
+sets the value of the Code
+
+if $index is set the Code with this index will be edited
+
+<pre>
+The code denoting the special handling of the alert message (OPTIONAL)
+(1)   Any user-defined flag or special code used to flag the alert message for special handling.
+(2)   Multiple instances MAY occur.
+</pre>
+
+<source lang="php">
+  $alert->setCode('CODE', INDEX_NUMBER);
+</source>
+
+===getNote()===
+
+returns the Note
+
+<pre>
+The text describing the purpose or significance of the alert message (OPTIONAL)
+The message note is primarily intended for use with <status> “Exercise” and <msgType> “Error”.
+</pre>
+
+<source lang="php">
+  $alert->getCode();
+</source>
+
+===setNote($val)===
+
+sets the value of the Note
+
+<pre>
+The text describing the purpose or significance of the alert message (OPTIONAL)
+The message note is primarily intended for use with <status> “Exercise” and <msgType> “Error”.
+</pre>
+
+<source lang="php">
+  $alert->setNote('NOTE');
+</source>
+
+===getReferences()===
+
+returns the Note
+
+<pre>
+The group listing identifying earlier message(s) referenced by the alert message (OPTIONAL)
+(1)   The extended message identifier(s) (in the form sender,identifier,sent) of an earlier CAP message or messages referenced by this one.
+(2)   If multiple messages are referenced, they SHALL be separated by whitespace.
+</pre>
+
+<source lang="php">
+  $alert->getIncidents();
+</source>
+
+===setReferences($val)===
+
+sets the value of the References
+
+<pre>
+The group listing identifying earlier message(s) referenced by the alert message (OPTIONAL)
+(1)   The extended message identifier(s) (in the form sender,identifier,sent) of an earlier CAP message or messages referenced by this one.
+(2)   If multiple messages are referenced, they SHALL be separated by whitespace.
+</pre>
+
+<source lang="php">
+  $alert->setReferences('REFERENC');
+</source>
+
+===getIncidents()===
+
+returns the Incidents
+
+<pre>
+The group listing naming the referent incident(s) of the alert message (OPTIONAL)
+(1)   Used to collate multiple messages referring to different aspects of the same incident.
+(2)   If multiple incident identifiers are referenced, they SHALL be separated by whitespace.  Incident names including whitespace SHALL be surrounded by double-quotes.
+</pre>
+
+<source lang="php">
+  $alert->getIncidents();
+</source>
+
+===setIncidents($val)===
+
+sets the value of the Incidents
+
+<pre>
+The group listing naming the referent incident(s) of the alert message (OPTIONAL)
+(1)   Used to collate multiple messages referring to different aspects of the same incident.
+(2)   If multiple incident identifiers are referenced, they SHALL be separated by whitespace.  Incident names including whitespace SHALL be surrounded by double-quotes.
+</pre>
+
+<source lang="php">
+  $alert->getIncidents('INCIDENTS');
+</source>
+
+===getInfo($index)===
+
+returns the instanz of the infoBlock on the given index (default: 0)
+
+===setInfo($index = false)===
+
+create a new infoBlock instanz at the given index
+
+this will create a new info block part of the cap
+<source lang="php">
+  $cap->setInfo();
+</source>
+
+===addInfo($index = false)===
+
+redirect of [[CAP_Processor#setInfo($index = false)|setInfo()]]
+
+<source lang="php">
+  $cap->addInfo();
+</source>
+
+==infoBlock==
+
+The infoBlock Class initializes the info part of a CAP
+
+The container for all component parts of the info sub-element of the alert message (OPTIONAL)
+
+<source lang="php">
+        
+  $info->language = "en-US"; // language-COUNTRY Format RFC 3066 Specification: de-DE -> German
+  $info->category = array(); // Geo / Met / Safety / Security / Rescue / Fire / Health / Env / Transport / Infra / CBRNE / Other
+  $info->event; // The text denoting the type of the subject event of the alert message
+  $info->responseType = array(); // Shelter / Evacuate / Prepare / Execute / Avoid / Monitor / Assess / AllClear / None
+  $info->urgency; // Immediate / Expected / Future / Past
+  $info->severity; // Extreme / Severe / Moderate / Minor / Unknown
+  $info->certainty; // Observed / Likely / Possible/ Unlikely / Unknown
+  $info->audience; // The text describing the intended audience of the alert message 
+  $info->eventCode = array(); // <eventCode>  <valueName>valueName</valueName>  <value>value</value></eventCode>
+  $info->effective; // The effective time(oid)                                                      / Form: <yyyy>-<MM>-T<HH>:<mm>:<ss>+<hour>:<min> Offset to UTC 
+  $info->onset; // The expected time of the beginning of the subject event of the alert message / Form: <yyyy>-<MM>-T<HH>:<mm>:<ss>+<hour>:<min> Offset to UTC -> 2015-01-08T10:05:02+01:00
+  $info->expires; // The expiry time of the information of the alert message                      / Form: <yyyy>-<MM>-T<HH>:<mm>:<ss>+<hour>:<min> Offset to UTC -> 2015-01-08T15:00:13+01:00
+  $info->senderName; // The text naming the originator of the alert message  (The human-readable name of the agency or authority issuing this alert.) -> ZAMG Österreich
+  $info->headline; // The text headline of the alert message 
+  $info->description; // The text describing the subject event of the alert message 
+  $info->instruction; // The text describing the recommended action to be taken by recipients of the alert message 
+  $info->web; // The identifier of the hyperlink associating additional information with the alert message 
+  $info->contact; // The text describing the contact for follow-up and confirmation of the alert message 
+  $info->parameter = array(); // A system-specific additional parameter associated with the alert message (as example meteoalarm.eu using it as specific warnings identifier) <parameter>  <valueName>valueName</valueName>  <value>value</value></parameter>
+  $info->resource = array();
+  $info->area = array();
+        
+</source>
+<source lang="php">
+  $info = $alert->addInfo();
+</source>
+
+===getLanguage()===
+
+returns the Language
+
+<pre>
+The code denoting the language of the info sub-element of the alert message (OPTIONAL)
+(1)   Code Values: Natural language identifier per [RFC 3066].
+(2)   If not present, an implicit default value of "en-US" SHALL be assumed. 
+(3)   A null value in this element SHALL be considered equivalent to “en-US.”
+</pre>
+
+<source lang="php">
+  $alert->getLanguage();
+</source>
+
+===setLanguage($val)===
+
+sets the value of the Language
+
+<pre>
+The code denoting the language of the info sub-element of the alert message (OPTIONAL)
+(1)   Code Values: Natural language identifier per [RFC 3066].
+(2)   If not present, an implicit default value of "en-US" SHALL be assumed. 
+(3)   A null value in this element SHALL be considered equivalent to “en-US.”
+</pre>
+
+<source lang="php">
+  $alert->setLanguage('LANG_RFC_3066');
+</source>
+
+===getCategory()===
+
+returns the Category
+
+<pre>
+  The code denoting the category of the subject event of the alert message (REQUIRED)
+  Geo - Geophysical (inc. landslide)
+  Met - Meteorological (inc. flood)
+  Safety - General emergency and public safety
+  Security - Law enforcement, military, homeland and local/private security
+  Rescue - Rescue and recovery
+  Fire - Fire suppression and rescue
+  Health - Medical and public health
+  Env - Pollution and other environmental
+  Transport - Public and private transportation
+  Infra - Utility, telecommunication, other non-transport infrastructure
+  CBRNE – Chemical, Biological, Radiological, Nuclear or High-Yield Explosive threat or attack
+  Other - Other events
+</pre>
+<pre>
+(2)   Multiple instances MAY occur within an <info> block.
+</pre>
+
+<source lang="php">
+  $alert->getCategory();
+</source>
+
+===setCategory($val)===
+
+sets the value of the status
+
+This method will return false if not one of thes values is used:
+<pre>
+  The code denoting the category of the subject event of the alert message (REQUIRED)
+  Geo - Geophysical (inc. landslide)
+  Met - Meteorological (inc. flood)
+  Safety - General emergency and public safety
+  Security - Law enforcement, military, homeland and local/private security
+  Rescue - Rescue and recovery
+  Fire - Fire suppression and rescue
+  Health - Medical and public health
+  Env - Pollution and other environmental
+  Transport - Public and private transportation
+  Infra - Utility, telecommunication, other non-transport infrastructure
+  CBRNE – Chemical, Biological, Radiological, Nuclear or High-Yield Explosive threat or attack
+  Other - Other events
+</pre>
+<pre>
+(2)   Multiple instances MAY occur within an <info> block.
+</pre>
+<source lang="php">
+  $alert->setCategory('POS_VALUE');
+</source>
+
+===getEvent()===
+
+returns the Event
+
+<pre>
+The text denoting the type of the subject event of the alert message (REQUIRED)
+</pre>
+
+<source lang="php">
+  $alert->getEvent();
+</source>
+
+===setEvent($val)===
+
+sets the value of the Event
+
+<pre>
+The text denoting the type of the subject event of the alert message (REQUIRED)
+</pre>
+
+<source lang="php">
+  $alert->setEvent('EVENT');
+</source>
+
+===getResponseType()===
+
+returns the ResponseType
+
+<pre>
+The code denoting the type of action recommended for the target audience (OPTIONAL)
+(2) Multiple instances MAY occur within an <info> block.
+</pre>
+<pre>
+  Shelter – Take shelter in place or per <instruction>
+  Evacuate – Relocate as instructed in the <instruction>
+  Prepare – Make preparations per the <instruction>
+  Execute – Execute a pre-planned activity identified in <instruction>
+  Avoid – Avoid the subject event as per the <instruction>
+  Monitor – Attend to information sources as described in <instruction>
+  Assess – Evaluate the information in this message.  (This value SHOULD NOT be used in public warning applications.)
+  AllClear – The subject event no longer poses a threat or concern and any follow on action is described in <instruction>
+  None – No action recommended
+</pre>
+
+<source lang="php">
+  $alert->getResponseType();
+</source>
+
+===setResponseType($val)===
+
+sets the value of the ResponseType
+
+<pre>
+The code denoting the type of action recommended for the target audience (OPTIONAL)
+(2) Multiple instances MAY occur within an <info> block.
+</pre>
+This method will return false if not one of thes values is used:
+<pre>
+  Shelter – Take shelter in place or per <instruction>
+  Evacuate – Relocate as instructed in the <instruction>
+  Prepare – Make preparations per the <instruction>
+  Execute – Execute a pre-planned activity identified in <instruction>
+  Avoid – Avoid the subject event as per the <instruction>
+  Monitor – Attend to information sources as described in <instruction>
+  Assess – Evaluate the information in this message.  (This value SHOULD NOT be used in public warning applications.)
+  AllClear – The subject event no longer poses a threat or concern and any follow on action is described in <instruction>
+  None – No action recommended
+</pre>
+
+<source lang="php">
+  $alert->ResponseType('POS_VALUE');
+</source>
+
+===getUrgency()===
+
+returns the Urgency
+
+<pre>
+The code denoting the urgency of the subject event of the alert message (REQUIRED)
+(1) The <urgency>, <severity>, and <certainty> elements collectively distinguish less emphatic from more emphatic messages.
+</pre>
+<pre>
+  Immediate - Responsive action SHOULD be taken immediately
+  Expected - Responsive action SHOULD be taken soon (within next hour)
+  Future - Responsive action SHOULD be taken in the near future
+  Past - Responsive action is no longer required
+  Unknown - Urgency not known
+</pre>
+
+<source lang="php">
+  $alert->getUrgency();
+</source>
+
+===setUrgency($val)===
+
+sets the value of the Urgency
+
+<pre>
+The code denoting the urgency of the subject event of the alert message (REQUIRED)
+(1) The <urgency>, <severity>, and <certainty> elements collectively distinguish less emphatic from more emphatic messages.
+</pre>
+This method will return false if not one of thes values is used:
+<pre>
+  Immediate - Responsive action SHOULD be taken immediately
+  Expected - Responsive action SHOULD be taken soon (within next hour)
+  Future - Responsive action SHOULD be taken in the near future
+  Past - Responsive action is no longer required
+  Unknown - Urgency not known
+</pre>
+
+<source lang="php">
+  $alert->setUrgency('POS_VALUE');
+</source>
+
+===getSeverity()===
+
+returns the Severity
+
+<pre>
+The code denoting the severity of the subject event of the alert message (REQUIRED)
+(1) The <urgency>, <severity>, and <certainty> elements collectively distinguish less emphatic from more emphatic messages.
+</pre>
+<pre>
+  Extreme - Extraordinary threat to life or property
+  Severe - Significant threat to life or property
+  Moderate - Possible threat to life or property
+  Minor – Minimal to no known threat to life or property
+  Unknown - Severity unknown
+</pre>
+
+<source lang="php">
+  $alert->getSeverity();
+</source>
+
+===setSeverity($val)===
+
+sets the value of the Severity
+
+<pre>
+The code denoting the severity of the subject event of the alert message (REQUIRED)
+(1) The <urgency>, <severity>, and <certainty> elements collectively distinguish less emphatic from more emphatic messages.
+</pre>
+This method will return false if not one of thes values is used:
+<pre>
+  Immediate - Responsive action SHOULD be taken immediately
+  Expected - Responsive action SHOULD be taken soon (within next hour)
+  Future - Responsive action SHOULD be taken in the near future
+  Past - Responsive action is no longer required
+  Unknown - Urgency not known
+</pre>
+
+<source lang="php">
+  $alert->setSeverity('POS_VALUE');
+</source>
+
+===getCertainty()===
+
+returns the Certainty
+
+<pre>
+The code denoting the certainty of the subject event of the alert message (REQUIRED)
+(1) The <urgency>, <severity>, and <certainty> elements collectively distinguish less emphatic from more emphatic messages.
+</pre>
+<pre>
+  Extreme - Extraordinary threat to life or property
+  Severe - Significant threat to life or property
+  Moderate - Possible threat to life or property
+  Minor – Minimal to no known threat to life or property
+  Unknown - Severity unknown
+</pre>
+
+<source lang="php">
+  $alert->getCertainty();
+</source>
+
+===setCertainty($val)===
+
+sets the value of the Certainty
+
+<pre>
+The code denoting the certainty of the subject event of the alert message (REQUIRED)
+(1) The <urgency>, <severity>, and <certainty> elements collectively distinguish less emphatic from more emphatic messages.
+</pre>
+This method will return false if not one of thes values is used:
+<pre>
+  Extreme - Extraordinary threat to life or property
+  Severe - Significant threat to life or property
+  Moderate - Possible threat to life or property
+  Minor – Minimal to no known threat to life or property
+  Unknown - Severity unknown
+</pre>
+
+<source lang="php">
+  $alert->setCertainty('POS_VALUE');
+</source>
+
+===getAudience()===
+
+returns the Audience
+
+<pre>
+The text describing the intended audience of the alert message (OPTIONAL)
+</pre>
+
+<source lang="php">
+  $alert->getAudience();
+</source>
+
+===setAudience($val)===
+
+sets the value of the Audience
+
+<pre>
+The text describing the intended audience of the alert message (OPTIONAL)
+</pre>
+
+<source lang="php">
+  $alert->setAudience('AUDIENCE');
+</source>
+
+===getEventCode()===
+
+returns the EventCode Array
+
+<pre>
+A system-specific code identifying the event type of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Any system-specific code for event typing, in the form:
+<eventCode>
+  <valueName>valueName</valueName>
+  <value>value</value>
+</eventCode>
+where the content of “valueName” is a user-assigned string designating the domain of the code, and the content of “value” is a string (which may represent a number) denoting the value itself (e.g., valueName ="SAME" and value="CEM").
+(2) Values of “valueName” that are acronyms SHOULD be represented in all capital letters without periods (e.g., SAME, FIPS, ZIP).
+(3)  Multiple instances MAY occur within an <info> block.
+</pre>
+
+<source lang="php">
+  $alert->getEventCode();
+</source>
+
+===setEventCode($valn, $val, $index = false)===
+
+sets the value of the EventCode
+
+<pre>
+A system-specific code identifying the event type of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Any system-specific code for event typing, in the form:
+<eventCode>
+  <valueName>valueName</valueName>
+  <value>value</value>
+</eventCode>
+where the content of “valueName” is a user-assigned string designating the domain of the code, and the content of “value” is a string (which may represent a number) denoting the value itself (e.g., valueName ="SAME" and value="CEM").
+(2) Values of “valueName” that are acronyms SHOULD be represented in all capital letters without periods (e.g., SAME, FIPS, ZIP).
+(3)  Multiple instances MAY occur within an <info> block.
+</pre>
+
+<source lang="php">
+  $alert->setEventCode('EVENT_NAME', 'EVENT_VALUE', INDEX_NUM);
+</source>
+
+===getEffective()===
+
+returns the Effective
+
+<pre>
+The effective time of the information of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., “2002-05-24T16:49:00-07:00” for 24 May 2002 at 16: 49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+(3) If this item is not included, the effective time SHALL be assumed to be the same as in <sent>.
+</pre>
+
+<source lang="php">
+  $alert->getEffective();
+</source>
+
+===setEffective($val)===
+
+sets the value of the Effective
+
+
+This method uses strtotime() to convert a given time string to the CAP DateTime
+
+posible values:
+  2002-05-24T16:49:00-07:00
+  24 May 2002 at 16:49 PDT
+  now + 1 day + 1 hour + 1 min + 1 sec
+
+<pre>
+The effective time of the information of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., “2002-05-24T16:49:00-07:00” for 24 May 2002 at 16: 49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+(3) If this item is not included, the effective time SHALL be assumed to be the same as in <sent>.
+</pre>
+
+<source lang="php">
+  $alert->setEffective('2002-05-24T16:49:00-07:00');
+</source>
+
+
+===getOnset()===
+
+returns the Onset
+
+<pre>
+The expected time of the beginning of the subject event of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., “2002-05-24T16:49:00-07:00” for 24 May 2002 at 16: 49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+</pre>
+
+<source lang="php">
+  $alert->getOnset();
+</source>
+
+===setOnset($val)===
+
+sets the value of the Onset
+
+
+This method uses strtotime() to convert a given time string to the CAP DateTime
+
+posible values:
+  2002-05-24T16:49:00-07:00
+  24 May 2002 at 16:49 PDT
+  now + 1 day + 1 hour + 1 min + 1 sec
+  
+<pre>
+The expected time of the beginning of the subject event of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., “2002-05-24T16:49:00-07:00” for 24 May 2002 at 16: 49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+</pre>
+
+<source lang="php">
+  $alert->setOnset('2002-05-24T16:49:00-07:00');
+</source>
+
+===getExpires()===
+
+returns the Onset
+
+<pre>
+The expiry time of the information of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., “2002-05-24T16:49:00-07:00” for 24 May 2002 at 16:49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+(3) If this item is not provided, each recipient is free to set its own policy as to when the message is no longer in effect.
+</pre>
+
+<source lang="php">
+  $alert->getExpires();
+</source>
+
+===setExpires($val)===
+
+sets the value of the Onset
+
+
+This method uses strtotime() to convert a given time string to the CAP DateTime
+
+posible values:
+  2002-05-24T16:49:00-07:00
+  24 May 2002 at 16:49 PDT
+  now + 1 day + 1 hour + 1 min + 1 sec
+  
+<pre>
+The expiry time of the information of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) The date and time SHALL be represented in the DateTime Data Type (See Implementation Notes) format (e.g., “2002-05-24T16:49:00-07:00” for 24 May 2002 at 16:49 PDT).
+(2) Alphabetic timezone designators such as “Z” MUST NOT be used.  The timezone for UTC MUST be represented as “-00:00”.
+(3) If this item is not provided, each recipient is free to set its own policy as to when the message is no longer in effect.
+</pre>
+
+<source lang="php">
+  $alert->setExpires('2002-05-24T16:49:00-07:00');
+</source>
+
+===getSenderName()===
+
+returns the Sender Name
+
+<pre>
+The text naming the originator of the alert message (OPTIONAL)
+</pre>
+<pre>
+The human-readable name of the agency or authority issuing this alert.
+</pre>
+<source lang="php">
+  $alert->getSenderName();
+</source>
+
+===setSenderName($val)===
+
+sets the value of the Sender Name
+
+<pre>
+The text naming the originator of the alert message (OPTIONAL)
+</pre>
+<pre>
+The human-readable name of the agency or authority issuing this alert.
+</pre>
+
+<source lang="php">
+  $alert->setSenderName('SENDERNAME');
+</source>
+
+===getHeadline()===
+
+returns the Headline
+
+<pre>
+The text headline of the alert message (OPTIONAL)
+</pre>
+<pre>
+A brief human-readable headline.  Note that some displays (for example, short messaging service devices) may only present this headline; 
+it SHOULD be made as direct and actionable as possible while remaining short.  160 characters MAY be a useful target limit for headline length.
+</pre>
+<source lang="php">
+  $alert->getHeadline();
+</source>
+
+===setHeadline($val)===
+
+sets the value of the Headline
+
+<pre>
+The text headline of the alert message (OPTIONAL)
+</pre>
+<pre>
+A brief human-readable headline.  Note that some displays (for example, short messaging service devices) may only present this headline; 
+it SHOULD be made as direct and actionable as possible while remaining short.  160 characters MAY be a useful target limit for headline length.
+</pre>
+
+<source lang="php">
+  $alert->setHeadline('HEADLINE');
+</source>
+
+===getDescription()===
+
+returns the Description
+
+<pre>
+The text describing the subject event of the alert message (OPTIONAL)
+</pre>
+<pre>
+An extended human readable description of the hazard or event that occasioned this message.
+</pre>
+<source lang="php">
+  $alert->getDescription();
+</source>
+
+===setDescription($val)===
+
+sets the value of the Description
+
+<pre>
+The text describing the subject event of the alert message (OPTIONAL)
+</pre>
+<pre>
+An extended human readable description of the hazard or event that occasioned this message.
+</pre>
+
+<source lang="php">
+  $alert->setDescription('DESCRIPTION');
+</source>
+
+===getInstruction()===
+
+returns the Instruction
+
+<pre>
+The text describing the recommended action to be taken by recipients of the alert message (OPTIONAL)
+</pre>
+<pre>
+An extended human readable instruction to targeted recipients.  
+If different instructions are intended for different recipients, they should be represented by use of multiple <info> blocks.
+</pre>
+<source lang="php">
+  $alert->getInstruction();
+</source>
+
+===setInstruction($val)===
+
+sets the value of the Instruction
+
+<pre>
+The text describing the recommended action to be taken by recipients of the alert message (OPTIONAL)
+</pre>
+<pre>
+An extended human readable instruction to targeted recipients.  
+If different instructions are intended for different recipients, they should be represented by use of multiple <info> blocks.
+</pre>
+
+<source lang="php">
+  $alert->setInstruction('INSTUCTION');
+</source>
+
+===getWeb()===
+
+returns the Web
+
+<pre>
+The identifier of the hyperlink associating additional information with the alert message (OPTIONAL)
+</pre>
+<pre>
+A full, absolute URI for an HTML page or other text resource with additional or reference information regarding this alert.
+</pre>
+<source lang="php">
+  $alert->getWeb();
+</source>
+
+===setWeb($val)===
+
+sets the value of the Web
+
+<pre>
+The identifier of the hyperlink associating additional information with the alert message (OPTIONAL)
+</pre>
+<pre>
+A full, absolute URI for an HTML page or other text resource with additional or reference information regarding this alert.
+</pre>
+
+<source lang="php">
+  $alert->setWeb('WEB');
+</source>
+
+===getContact()===
+
+returns the Instruction
+
+<pre>
+The text describing the contact for follow-up and confirmation of the alert message (OPTIONAL)
+</pre>
+<source lang="php">
+  $alert->getContact();
+</source>
+
+===setContact($val)===
+
+sets the value of the Instruction
+
+<pre>
+The text describing the contact for follow-up and confirmation of the alert message (OPTIONAL)
+</pre>
+<pre>
+A full, absolute URI for an HTML page or other text resource with additional or reference information regarding this alert.
+</pre>
+
+<source lang="php">
+  $alert->setContact('CONTACT');
+</source>
+
+
+===getParameter()===
+
+returns the Parameter Array
+
+<pre>
+A system-specific additional parameter associated with the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Any system-specific datum, in the form:
+<parameter>
+  <valueName>valueName</valueName>
+  <value>value</value>
+</parameter>
+ where the content of “valueName” is a user-assigned string designating the domain of the code, and the content of “value” is a string (which may represent a number) denoting the value itself (e.g., valueName ="SAME" and value="CIV").
+(2) Values of “valueName” that are acronyms SHOULD be represented in all capital letters without periods (e.g., SAME, FIPS, ZIP).
+(3) Multiple instances MAY occur within an <info> block.
+</pre>
+
+<source lang="php">
+  $alert->getParameter();
+</source>
+
+===setParameter($valn, $val, $index = false)===
+
+sets the value of the Parameter
+
+<pre>
+A system-specific additional parameter associated with the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Any system-specific datum, in the form:
+<parameter>
+  <valueName>valueName</valueName>
+  <value>value</value>
+</parameter>
+ where the content of “valueName” is a user-assigned string designating the domain of the code, and the content of “value” is a string (which may represent a number) denoting the value itself (e.g., valueName ="SAME" and value="CIV").
+(2) Values of “valueName” that are acronyms SHOULD be represented in all capital letters without periods (e.g., SAME, FIPS, ZIP).
+(3) Multiple instances MAY occur within an <info> block.
+</pre>
+
+<source lang="php">
+  $alert->setParameter('PARAMETER_NAME', 'PARAMETER_VALUE', INDEX_NUM);
+</source>
+
+===getResource($index)===
+
+returns the instanz of the resourceBlock on the given index (default: 0)
+
+===setResource($index = false)===
+
+create a new resourceBlock instanz at the given index
+
+this will create a new resource block part of the cap
+<source lang="php">
+  $cap->setResource();
+</source>
+
+===addResource($index = false)===
+
+redirect of [[CAP_Processor#setResource($index = false)|setResource()]]
+
+<source lang="php">
+  $cap->addResource();
+</source>
+
+
+===getArea($index)===
+
+returns the instanz of the areaBlock on the given index (default: 0)
+
+===setArea($index = false)===
+
+create a new areaBlock instanz at the given index
+
+this will create a new area block part of the cap
+<source lang="php">
+  $cap->setArea();
+</source>
+
+===addArea($index = false)===
+
+redirect of [[CAP_Processor#setArea($index = false)|setArea()]]
+
+<source lang="php">
+  $cap->addArea();
+</source>
+
+==resourceBlock==
+
+The resourceBlock Class initializes the resource part of a CAP
+
+(1) Refers to an additional file with supplemental information related to this <info> element; e.g., an image or audio file.
+(2) Multiple instances MAY occur within an <info> block.
+
+<source lang="php">
+  var $resourceDesc;
+  var $mimeType;
+  var $size;
+  var $uri;
+  var $derefUri;
+  var $digest;
+</source>
+<source lang="php">
+  $resource = $info->addResource();
+</source>
+
+===getResourceDesc()===
+
+returns the ResourceDesc
+
+<pre>
+The text describing the type and content of the resource file (REQUIRED)
+</pre>
+<pre>
+The human-readable text describing the type and content, such as “map” or “photo”, of the resource file.
+</pre>
+
+<source lang="php">
+  $resource->getResourceDesc();
+</source>
+
+===setResourceDesc($val)===
+
+sets the value of the ResourceDesc
+
+<pre>
+The text describing the type and content of the resource file (REQUIRED)
+</pre>
+<pre>
+The human-readable text describing the type and content, such as “map” or “photo”, of the resource file.
+</pre>
+
+<source lang="php">
+  $resource->setResourceDesc('RESOURCE_DESC');
+</source>
+
+===getMimeType()===
+
+returns the MimeType
+
+<pre>
+The identifier of the MIME content type and sub-type describing the resource file (REQUIRED)
+</pre>
+<pre>
+MIME content type and sub-type as described in [RFC 2046]. 
+(As of this document, the current IANA registered MIME types are listed at http://www.iana.org/assignments/media-types/)
+</pre>
+
+<source lang="php">
+  $resource->getMimeType();
+</source>
+
+===setMimeType($val)===
+
+sets the value of the MimeType
+
+<pre>
+The identifier of the MIME content type and sub-type describing the resource file (REQUIRED)
+</pre>
+<pre>
+MIME content type and sub-type as described in [RFC 2046]. 
+(As of this document, the current IANA registered MIME types are listed at http://www.iana.org/assignments/media-types/)
+</pre>
+
+<source lang="php">
+  $resource->setMimeType('MIME_TYPE');
+</source>
+
+===getSize()===
+
+returns the Size
+
+<pre>
+The integer indicating the size of the resource file (OPTIONAL)
+</pre>
+<pre>
+(1)   Approximate size of the resource file in bytes.
+(2)   For <uri> based resources, <size> SHOULD be included if available.
+</pre>
+
+<source lang="php">
+  $resource->getSize();
+</source>
+
+===setSize($val)===
+
+sets the value of the Size
+
+<pre>
+The integer indicating the size of the resource file (OPTIONAL)
+</pre>
+<pre>
+(1)   Approximate size of the resource file in bytes.
+(2)   For <uri> based resources, <size> SHOULD be included if available.
+</pre>
+
+<source lang="php">
+  $resource->setSize(INT_SIZE);
+</source>
+
+===getUri()===
+
+returns the Uri
+
+<pre>
+The identifier of the hyperlink for the resource file (OPTIONAL
+</pre>
+<pre>
+A full absolute URI, typically a Uniform Resource Locator that can be used to retrieve the resource over the Internet
+OR
+a relative URI to name the content of a <derefUri> element if one is present in this resource block.
+</pre>
+
+<source lang="php">
+  $resource->getUri();
+</source>
+
+===setUri($val)===
+
+sets the value of the Uri
+
+<pre>
+The identifier of the hyperlink for the resource file (OPTIONAL
+</pre>
+<pre>
+A full absolute URI, typically a Uniform Resource Locator that can be used to retrieve the resource over the Internet
+OR
+a relative URI to name the content of a <derefUri> element if one is present in this resource block.
+</pre>
+
+<source lang="php">
+  $resource->setUri('URI');
+</source>
+
+===getDerefUri()===
+
+returns the DerefUri
+
+<pre>
+The base-64 encoded data content of the resource file (CONDITIONAL)
+</pre>
+<pre>
+(1) MAY be used either with or instead of the <uri> element in messages transmitted over one-way (e.g., broadcast) data links where retrieval of a resource via a URI is not feasible.
+(2) Clients intended for use with one-way data links MUST support this element.
+(3) This element MUST NOT be used unless the sender is certain that all direct clients are capable of processing it.
+(4) If messages including this element are forwarded onto a two-way network, the forwarder MUST strip the <derefUri> element and SHOULD extract the file contents and provide a <uri> link to a retrievable version of the file.
+(5) Providers of one-way data links MAY enforce additional restrictions on the use of this element, including message-size limits and restrictions regarding file types.
+</pre>
+
+<source lang="php">
+  $resource->getDerefUri();
+</source>
+
+===setDerefUri($val)===
+
+sets the value of the DerefUri
+
+<pre>
+The base-64 encoded data content of the resource file (CONDITIONAL)
+</pre>
+<pre>
+(1) MAY be used either with or instead of the <uri> element in messages transmitted over one-way (e.g., broadcast) data links where retrieval of a resource via a URI is not feasible.
+(2) Clients intended for use with one-way data links MUST support this element.
+(3) This element MUST NOT be used unless the sender is certain that all direct clients are capable of processing it.
+(4) If messages including this element are forwarded onto a two-way network, the forwarder MUST strip the <derefUri> element and SHOULD extract the file contents and provide a <uri> link to a retrievable version of the file.
+(5) Providers of one-way data links MAY enforce additional restrictions on the use of this element, including message-size limits and restrictions regarding file types.
+</pre>
+
+<source lang="php">
+  $resource->setDerefUri('DEREF_URI');
+</source>
+
+===getDigest()===
+
+returns the Digest
+
+<pre>
+The code representing the digital digest (“hash”) computed from the resource file (OPTIONAL)
+</pre>
+<pre>
+Calculated using the Secure Hash Algorithm (SHA-1) per [FIPS 180-2].
+</pre>
+
+<source lang="php">
+  $resource->getDigest();
+</source>
+
+===setDigest($val)===
+
+sets the value of the Digest
+
+<pre>
+The code representing the digital digest (“hash”) computed from the resource file (OPTIONAL)
+</pre>
+<pre>
+Calculated using the Secure Hash Algorithm (SHA-1) per [FIPS 180-2].
+</pre>
+
+<source lang="php">
+  $resource->setDigest('DIGEST');
+</source>
+
+==areaBlock==
+
+The areaBlock Class initializes the area part of a CAP
+
+The container for all component parts of the area sub-element of the info sub-element of the alert message (OPTIONAL)
+
+(1) Multiple occurrences permitted, in which case the target area for the <info> block is the union of all the included <area> blocks.
+(2) MAY contain one or multiple instances of <polygon>, <circle> or <geocode>.  If multiple <polygon>, <circle> or <geocode>  elements are included, the area described by this <area> block is represented by the union of all the included elements.
+
+<source lang="php">
+  $areaDesc; // A text description of the affected area. -> Niederösterreich
+  $polygon = array(); // The paired values of points defining a polygon that delineates the affected area of the alert message 
+  $circle = array(); // The paired values of a point and radius delineating the affected area of the alert message
+  $geocode = array(); // <geocode><valueName>valueName</valueName>  <value>value</value></geocode> -> valueName: NUTS2 value: AT12
+  $altitude;
+  $ceiling;
+</source>
+<source lang="php">
+  $area = $info->addArea();
+</source>
+
+===getAreaDesc()===
+
+returns the AreaDesc
+
+<pre>
+The text describing the affected area of the alert message (REQUIRED)
+</pre>
+<pre>
+A text description of the affected area.
+</pre>
+
+<source lang="php">
+  $area->getAreaDesc();
+</source>
+
+===setAreaDesc($val)===
+
+sets the value of the AreaDesc
+
+<pre>
+The text describing the affected area of the alert message (REQUIRED)
+</pre>
+<pre>
+A text description of the affected area.
+</pre>
+
+<source lang="php">
+  $area->setAreaDesc('AREA_DESC');
+</source>
+
+===getPolygon()===
+
+returns the Polygon Array
+
+<pre>
+The paired values of points defining a polygon that delineates the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Code Values: The geographic polygon is represented by a whitespace-delimited list of [WGS 84] coordinate pairs.  (See WGS 84 Note at end of this section)
+(2) A minimum of 4 coordinate pairs MUST be present and the first and last pairs of coordinates MUST be the same.
+(3) Multiple instances MAY occur within an <area> block.
+</pre>
+
+<source lang="php">
+  $area->getPolygon();
+</source>
+
+===setPolygon($val, $index = false)===
+
+sets the value of the Polygon
+
+if $index is set the Code with this index will be edited (default: 0)
+
+<pre>
+The paired values of points defining a polygon that delineates the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Code Values: The geographic polygon is represented by a whitespace-delimited list of [WGS 84] coordinate pairs.  (See WGS 84 Note at end of this section)
+(2) A minimum of 4 coordinate pairs MUST be present and the first and last pairs of coordinates MUST be the same.
+(3) Multiple instances MAY occur within an <area> block.
+</pre>
+
+<source lang="php">
+  $area->setPolygon('POLYGON', INDEX_NUM);
+</source>
+
+===getCircle()===
+
+returns the Circle Array
+
+<pre>
+The paired values of a point and radius delineating the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Code Values: The circular area is represented by a central point given as a [WGS 84] coordinate pair followed by a space character and a radius value in kilometers. 
+(2) Multiple instances MAY occur within an <area> block.
+</pre>
+
+<source lang="php">
+  $area->getCircle();
+</source>
+
+===setCircle($val, $index = false)===
+
+sets the value of the Circle
+
+if $index is set the Code with this index will be edited (default: 0)
+
+<pre>
+The paired values of a point and radius delineating the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Code Values: The circular area is represented by a central point given as a [WGS 84] coordinate pair followed by a space character and a radius value in kilometers. 
+(2) Multiple instances MAY occur within an <area> block.
+</pre>
+
+<source lang="php">
+  $area->setCircle('CIRCLE', INDEX_NUM);
+</source>
+
+===getGeocode()===
+
+returns the Geocode Array
+
+<pre>
+The geographic code delineating the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Any geographically-based code to describe a message target area, in the form:
+<geocode>
+  <valueName>valueName</valueName>
+  <value>value</value>
+</geocode>
+where the content of “valueName” is a user-assigned string designating the domain of the code, and the content of “value” is a string (which may represent a number) 
+denoting the value itself (e.g., valueName ="SAME" and value="006113").
+(2) Values of “valueName” that are acronyms SHOULD be represented in all capital letters without periods (e.g., SAME, FIPS, ZIP).
+(3) Multiple instances MAY occur within an <area> block.
+(4) This element is primarily for compatibility with other systems. 
+Use of this element presumes knowledge of the coding system on the part of recipients; therefore, 
+for interoperability, it SHOULD be used in concert with an equivalent description in the more universally understood <polygon> and <circle> forms whenever possible.
+</pre>
+
+<source lang="php">
+  $area->getGeocode();
+</source>
+
+===setGeocode($valn, $val, $index = false)===
+
+sets the value of the Geocode
+
+<pre>
+The geographic code delineating the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) Any geographically-based code to describe a message target area, in the form:
+<geocode>
+  <valueName>valueName</valueName>
+  <value>value</value>
+</geocode>
+where the content of “valueName” is a user-assigned string designating the domain of the code, 
+and the content of “value” is a string (which may represent a number) denoting the value itself (e.g., valueName ="SAME" and value="006113").
+(2) Values of “valueName” that are acronyms SHOULD be represented in all capital letters without periods (e.g., SAME, FIPS, ZIP).
+(3) Multiple instances MAY occur within an <area> block.
+(4) This element is primarily for compatibility with other systems. Use of this element presumes knowledge of the coding system on the part of recipients; therefore, 
+for interoperability, it SHOULD be used in concert with an equivalent description in the more universally understood <polygon> and <circle> forms whenever possible.
+</pre>
+
+<source lang="php">
+  $area->setGeocode('GEOCODE_NAME', 'GEOCODE_VALUE', INDEX_NUM);
+</source>
+
+===getAltitude()===
+
+returns the Altitude
+
+<pre>
+The specific or minimum altitude of the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) If used with the <ceiling> element this value is the lower limit of a range. Otherwise, this value specifies a specific altitude.
+(2) The altitude measure is in feet above mean sea level per the [WGS 84] datum.
+</pre>
+
+<source lang="php">
+  $area->getAltitude();
+</source>
+
+===setAltitude($val)===
+
+sets the value of the Altitude
+
+<pre>
+The specific or minimum altitude of the affected area of the alert message (OPTIONAL)
+</pre>
+<pre>
+(1) If used with the <ceiling> element this value is the lower limit of a range. Otherwise, this value specifies a specific altitude.
+(2) The altitude measure is in feet above mean sea level per the [WGS 84] datum.
+</pre>
+
+<source lang="php">
+  $area->setAltitude('ALTITUDE');
+</source>
+
+===getCeiling()===
+
+returns the Ceiling
+
+<pre>
+The maximum altitude of the affected area of the alert message (CONDITIONAL)
+</pre>
+<pre>
+(1) MUST NOT be used except in combination with the <altitude> element.
+(2) The ceiling measure is in feet above mean sea level per the [WGS 84] datum.
+</pre>
+
+<source lang="php">
+  $area->getCeiling();
+</source>
+
+===setCeiling($val)===
+
+sets the value of the Ceiling
+
+<pre>
+The maximum altitude of the affected area of the alert message (CONDITIONAL)
+</pre>
+<pre>
+(1) MUST NOT be used except in combination with the <altitude> element.
+(2) The ceiling measure is in feet above mean sea level per the [WGS 84] datum.
+</pre>
+
+<source lang="php">
+  $area->setCeiling('CEILING');
+</source>
+
+==parameterBlock==
+
+The parameterBlock Class initializes the eventCode, parameter and geocode part of a CAP
+
+<pre>
+  $valueName;
+  $value;
+</pre>
+
+<source lang="php">
+  $param_val = new parameterBlock($valn, $val);
+</source>
+
+==CapCreate==
+
+The CapCreate class uses the [[CAP_Processor#CapProcessor|CapProcessor]] and the [[CAP_Processor#XmlProcessor|XmlProcessor]] class to build a xml CAP and save a xml CAP
+
+<source lang="php">
+  $cap = new CapProcessor();
+  $cap->buildCap();
+  $cap->saveCap('CAP_NAME');
+</source>
+
+==CapRead==
+
+The CapCreate class uses the CapProcessor class to read a xml CAP and initialzie the complete CAP it in the CapProcessor class
+
+<source lang="php">
+  $cap = new CapProcessor();
+  $cap->readCap("CAP_PATH/CAP_NAME");
+</source>
+
+==XmlProcessor==
+
+The XmlProcessor is used by the CapCreate class and builds the CAP contend in a xml format
+
+<source lang="php">
+  $alert = $this->processor->getAlert($index);
+  $xml = new XmlProcessor(/*ver*/'1.0',/*encoding*/'utf-8',array('standalone'=>'yes'));
+  $xml->tag_open('alert',array('xmlns' => 'urn:oasis:names:tc:emergency:cap:1.2'));
+  $xml->tag_close('alert');
+  $output_content = $xml->output(); 
+</source>
