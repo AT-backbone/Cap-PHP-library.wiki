@@ -1,5 +1,7 @@
 =CAP Processor API Documentation=
 
+'''THIS API IS ONLY AVAILABLE IN THE DEVELOP BRANCH'''
+
 ==Info==
 
 The Cap Processor Class is located in the “lib” folder of the CAP PHP Library and is named:
