@@ -110,10 +110,10 @@ if $index is set the Code with this index will be edited (default: 0)
 <pre>
 The paired values of a point and radius delineating the affected area of the alert message (OPTIONAL)
 </pre>
-<pre>
+
 (1) Code Values: The circular area is represented by a central point given as a [WGS 84] coordinate pair followed by a space character and a radius value in kilometers. 
 (2) Multiple instances MAY occur within an <area> block.
-</pre>
+
 
 <source lang="php">
   $area->setCircle('CIRCLE', INDEX_NUM);
@@ -126,7 +126,7 @@ returns the Geocode Array
 <pre>
 The geographic code delineating the affected area of the alert message (OPTIONAL)
 </pre>
-<pre>
+
 (1) Any geographically-based code to describe a message target area, in the form:
 <geocode>
   <valueName>valueName</valueName>
@@ -139,7 +139,7 @@ denoting the value itself (e.g., valueName ="SAME" and value="006113").
 (4) This element is primarily for compatibility with other systems. 
 Use of this element presumes knowledge of the coding system on the part of recipients; therefore, 
 for interoperability, it SHOULD be used in concert with an equivalent description in the more universally understood <polygon> and <circle> forms whenever possible.
-</pre>
+
 
 <source lang="php">
   $area->getGeocode();
@@ -152,7 +152,7 @@ sets the value of the Geocode
 <pre>
 The geographic code delineating the affected area of the alert message (OPTIONAL)
 </pre>
-<pre>
+
 (1) Any geographically-based code to describe a message target area, in the form:
 <geocode>
   <valueName>valueName</valueName>
@@ -164,7 +164,7 @@ and the content of “value” is a string (which may represent a number) denoti
 (3) Multiple instances MAY occur within an <area> block.
 (4) This element is primarily for compatibility with other systems. Use of this element presumes knowledge of the coding system on the part of recipients; therefore, 
 for interoperability, it SHOULD be used in concert with an equivalent description in the more universally understood <polygon> and <circle> forms whenever possible.
-</pre>
+
 
 <source lang="php">
   $area->setGeocode('GEOCODE_NAME', 'GEOCODE_VALUE', INDEX_NUM);
