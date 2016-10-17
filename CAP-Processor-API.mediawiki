@@ -23,7 +23,7 @@ The CAP Processor class is separated in alert, info, resource, area parts
 
 ===alertBlock===
 
-[[CAP_Processor_area]]
+[[CAP_Processor_alert]]
 
 ===infoBlock===
 
