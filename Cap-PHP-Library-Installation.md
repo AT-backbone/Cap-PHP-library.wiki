@@ -1,5 +1,3 @@
-[Back](../README.md)
-
 #Installation
 
 Download the Version Cap-PHP-library 1.3 [Version 1.3.zip](https://github.com/AT-backbone/Cap-PHP-library/archive/1.3.zip) and extract the zip
