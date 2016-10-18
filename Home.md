@@ -1,4 +1,4 @@
-Welcome to the Cap-PHP-library wiki -
+Welcome to the Cap-PHP-library wiki
 
 The PHP-Application to handle the 
 
