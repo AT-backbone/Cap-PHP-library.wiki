@@ -1,3 +1,8 @@
+#Installation Video
+
+[![How To: install the Cap PHP Library](https://img.youtube.com/vi/yIUlMLd6A9w/0.jpg)](https://www.youtube.com/watch?v=yIUlMLd6A9w)
+
+
 #Installation
 
 Download the Version Cap-PHP-library 1.3 [Version 1.3.zip](https://github.com/AT-backbone/Cap-PHP-library/archive/1.3.zip) and extract the zip
