@@ -2,7 +2,7 @@ Welcome to the Cap-PHP-library wiki -
 
 The PHP-Application to handle the 
 
-**Common Alerting Protocol**!
+**Common Alerting Protocol 1.2**!
 
 ## API
 
