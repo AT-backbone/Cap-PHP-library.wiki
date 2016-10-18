@@ -6,7 +6,7 @@ The PHP-Application to handle the
 
 ## API
 
-[CAP-Processor-API](CAP Processor API)
+[CAP Processor API](CAP Processor API)
 
 ## Target group:
 
