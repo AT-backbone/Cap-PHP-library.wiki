@@ -8,9 +8,9 @@ The PHP-Application to handle the
 
 The API used to easy build CAP with PHP:
 
-**THIS API IS ONLY AVAILABLE IN THE DEVELOP BRANCH**
-
 [CAP Processor API](CAP Processor API)
+
+**THIS API IS ONLY AVAILABLE IN THE DEVELOP BRANCH**
 
 ## Target group:
 
