@@ -2,7 +2,11 @@ Welcome to the Cap-PHP-library wiki -
 
 The PHP-Application to handle the 
 
-**common alerting protocol**!
+**Common Alerting Protocol**!
+
+## API
+
+[CAP-Processor-API](CAP Processor API)
 
 ## Target group:
 
