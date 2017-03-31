@@ -123,12 +123,12 @@ Make a instanz of the class
 
 The Constructor of the class:
 
-'''output''': the destination where files should be written (default: output)
+'''output''': the destination where files should be written 
 
 '''cap_mime''': the mime type of the cap (default: xml)
 
 <source lang="php">
-  $cap = new CapProcessor($output = "output", $cap_mime = "xml")
+  $cap = new CapProcessor($output = "", $cap_mime = "xml")
 </source>
 
 ===getAlert($index = 0)===
