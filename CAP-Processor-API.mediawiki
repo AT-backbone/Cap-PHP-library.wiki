@@ -164,7 +164,7 @@ returns a Cap alert in xml format from the given index
 
 ===<nowiki>saveCap($name = '',$index = false)</nowiki>===
 
-This method will save the result of the [[CAP_Processor#buildCap($index = false)|buildCap()]] to a file
+This method will save the result of the [[CAP-Processor-API#buildcapindex--false|buildCap()]] to a file
 
 $name: if empty the identifier of the alertBlock will be used as name
 $index: declares the use of with alertBlock to use (default: 0)
