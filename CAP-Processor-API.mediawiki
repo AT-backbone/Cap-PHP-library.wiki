@@ -162,7 +162,7 @@ returns a Cap alert in xml format from the given index
   $cap->buildCap();
 </source>
 
-===saveCap($name = '',$index = false)===
+===<nowiki>saveCap($name = '',$index = false)</nowiki>===
 
 This method will save the result of the [[CAP_Processor#buildCap($index = false)|buildCap()]] to a file
 
