@@ -149,7 +149,7 @@ this will create a new alert block part of the cap
 
 ===addAlert($index = false)===
 
-redirect of [[CAP-Processor-API#addalertindex--false|setAlert()]]
+redirect of [[CAP-Processor-API#setalertindex--false|setAlert()]]
 
 <source lang="php">
   $cap->addAlert();
