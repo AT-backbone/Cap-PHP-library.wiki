@@ -10,8 +10,6 @@ The API used to easy build CAP with PHP:
 
 [CAP Processor API](CAP Processor API)
 
-**THIS API IS ONLY AVAILABLE IN THE DEVELOP BRANCH**
-
 ## Target group:
 
 **for users:**
