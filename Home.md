@@ -8,7 +8,7 @@ The PHP-Application to handle the
 
 The API used to easy build CAP with PHP:
 
-[[CAP-Processor-API CAP Processor API]]
+[[CAP-Processor-API|CAP Processor API]]
 
 ## Target group:
 
