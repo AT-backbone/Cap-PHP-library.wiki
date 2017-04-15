@@ -5,7 +5,7 @@
 
 #Installation
 
-Download the Version Cap-PHP-library 1.3 [Version 1.3.zip](https://github.com/AT-backbone/Cap-PHP-library/archive/1.3.zip) and extract the zip
+Download the Version Cap-PHP-library 1.4 [Version 1.3.zip](https://github.com/AT-backbone/Cap-PHP-library/archive/1.4.zip) and extract the compressed zip file
 
 ## Windows
 Download XAMPP with PHP Version 5.6.23 for Windows(PHP 7 is not tested at the moment but will be supported in future releases) [XAMPP](https://www.apachefriends.org/xampp-files/5.6.23/xampp-win32-5.6.23-0-VC11-installer.exe)
@@ -39,4 +39,4 @@ Download XAMPP for Linux with Version 5.6.23 32bit or 64bit depending on your OS
 * Access you webspace via ftp
 * Transfer the content of the extracted zip into the webroot of you webspace. The webroot is often called /web or /htdocs
 * Make the folders /conf and /output writeable by giving them permissions 775  (In filezilla for example via: rightclick --> File permissions...)
-* The Cap-PHP-library is now reachable in your Browser with http://<yourDomain>/
+* The Cap-PHP-library is now reachable in your browser with http://<yourDomain>/
