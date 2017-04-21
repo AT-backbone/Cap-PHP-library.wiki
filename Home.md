@@ -1,12 +1,10 @@
-Welcome to the Cap-PHP-library wiki
+Welcome to the Cap-PHP-library documentation
 
-The PHP-Application to handle the 
-
-**Common Alerting Protocol 1.2**!
+The PHP-Application to handle the **Common Alerting Protocol 1.2**!
 
 ## API
 
-The API used to easy build CAP with PHP:
+The API used to build easy CAP Content with PHP:
 
 [[CAP-Processor-API|CAP Processor API]]
 
