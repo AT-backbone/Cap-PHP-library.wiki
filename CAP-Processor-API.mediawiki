@@ -89,7 +89,7 @@ With a file:
 Without a file:
 <source lang="php">
   $cap = new CapProcessor();
-  $cap->readCap("PUT_HERE_CAP_XML_CONTEND");
+  $cap->readCap("PUT_HERE_CAP_XML_CONTENT");
 
   // make changes
   $alert  = $cap->getAlert(0);
@@ -116,7 +116,7 @@ Implement the CapProcessor class
   require_once 'cap.class.php';
 </source>
 
-Make a instanz of the class
+Make a instance of the class
 <source lang="php">
   $cap = new CapProcessor();
 </source>
@@ -140,7 +140,7 @@ returns the cap alertBlock class at the given index
 
 ===setAlert($index = false)===
 
-create a new alertBlock instanz at the given index
+create a new alertBlock instance at the given index
 
 this will create a new alert block part of the cap
 <source lang="php">
@@ -175,7 +175,7 @@ $index: declares the use of with alertBlock to use (default: 0)
 
 ===readCap($destination)===
 
-Read a Cap into the Class
+Read a Cap into the class
 
 $destination: the path of the file to read or direct xml string input
 
@@ -240,7 +240,7 @@ The CapCreate class uses the CapProcessor class to read a xml CAP and initialzie
 
 ==XmlProcessor==
 
-The XmlProcessor is used by the CapCreate class and builds the CAP contend in a xml format
+The XmlProcessor is used by the CapCreate class and builds the CAP content in a xml format
 
 <source lang="php">
   $alert = $this->processor->getAlert($index);
