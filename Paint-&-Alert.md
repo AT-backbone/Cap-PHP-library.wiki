@@ -60,12 +60,11 @@ By selecting the warning (via the warningicon in the Processlist) the form on th
 To save the warning click the **save-button**.
 
 If the warning was sucessfully saved (warningsdescription , instructiontext and start-end-date are mandatory) the exclamation mark on the warningicon is removed.
-
-<img src="img/paintandalert_typeselect.png" width="200">
-<img src="img/paintandalert_areaselect.png" width="200">
-<img src="img/paintandalert_warntextadd.png" width="200">
-<img src="img/paintandalert_languageadd.png" width="200">
-<img src="img/paintandalert_warningadd.png" width="200">
+![](img/paintandalert_typeselect.png)
+![](img/paintandalert_areaselect.png)
+![](img/paintandalert_warntextadd.png)
+![](img/paintandalert_languageadd.png)
+![](img/paintandalert_warningadd.png)
 
 ### Sending warnings to Meteoalarm
 
