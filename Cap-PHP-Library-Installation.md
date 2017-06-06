@@ -40,3 +40,7 @@ Download XAMPP for Linux with Version 5.6.23 32bit or 64bit depending on your OS
 * Transfer the content of the extracted zip into the webroot of you webspace. The webroot is often called /web or /htdocs
 * Make the folders /conf and /output writeable by giving them permissions 775  (In filezilla for example via: rightclick --> File permissions...)
 * The Cap-PHP-library is now reachable in your browser with http://<yourDomain>/
+
+## How to use the Cap-PHP-Library behind a proxy server (> 1.4.2)
+
+Ask your network administrator for the configuration and save it under the Webservice configuration tab.
