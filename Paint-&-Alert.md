@@ -80,9 +80,9 @@ After you answered this question you are asked whether you want to send the warn
 
 By confirming, all produced CAP-files will be sent to the Meteoalarm webservice. The results of the transfer will be presented in the Debug-Info (fig. 8) in the form of green (OK) and red (Error) entries. By clicking an entry the transfer details (fig. 9) will open. After the transfer the application will check every ten seconds whether Meteoalarm has already processed the warnings. When Ḿeteoalarm has processed the warnings the application will ask to reload the website.
 
-<img src="img/paintandalert_Submit.png" width="200">
-<img src="img/paintandalert_warngreen.png" width="200">
-<img src="img/paintandalert_SoapResult.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_Submit.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warngreen.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_SoapResult.png" width="200">
 
 ### Change the warned Day
 
