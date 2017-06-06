@@ -31,7 +31,7 @@ and in addition:
 -   the **Warningsdetails** (on the left)
 -   and the **Actionbar** (at the bottom)
 
-![fig. 1 The Paint and Alert Interface](img/paintandalert_interface.png?raw=true "Interface")
+![fig. 1 The Paint and Alert Interface](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_interface.png?raw=true "Interface")
 
 ### The Logic - First steps
 
@@ -60,11 +60,12 @@ By selecting the warning (via the warningicon in the Processlist) the form on th
 To save the warning click the **save-button**.
 
 If the warning was sucessfully saved (warningsdescription , instructiontext and start-end-date are mandatory) the exclamation mark on the warningicon is removed.
-![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_typeselect.png)
-![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_areaselect.png)
-![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warntextadd.png)
-![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_languageadd.png)
-![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warningadd.png)
+
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_typeselect.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_areaselect.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warntextadd.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_languageadd.png" width="200">
+<img src="https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warningadd.png" width="200">
 
 ### Sending warnings to Meteoalarm
 
