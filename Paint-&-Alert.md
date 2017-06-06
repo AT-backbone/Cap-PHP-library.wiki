@@ -60,11 +60,11 @@ By selecting the warning (via the warningicon in the Processlist) the form on th
 To save the warning click the **save-button**.
 
 If the warning was sucessfully saved (warningsdescription , instructiontext and start-end-date are mandatory) the exclamation mark on the warningicon is removed.
-![](img/paintandalert_typeselect.png)
-![](img/paintandalert_areaselect.png)
-![](img/paintandalert_warntextadd.png)
-![](img/paintandalert_languageadd.png)
-![](img/paintandalert_warningadd.png)
+![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_typeselect.png)
+![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_areaselect.png)
+![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warntextadd.png)
+![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_languageadd.png)
+![](https://github.com/AT-backbone/Cap-PHP-library/blob/1.4/doc/img/paintandalert_warningadd.png)
 
 ### Sending warnings to Meteoalarm
 
