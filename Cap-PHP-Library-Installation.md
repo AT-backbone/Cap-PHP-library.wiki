@@ -58,4 +58,4 @@ Ask your network administrator for the configuration and save it under the Webse
 **Proxy Username or Proxy Password false**
 
 ***
-![](proxyerror1.PNG)
+![https://github.com/AT-backbone/Cap-PHP-library/blob/develop/doc/img/proxyerror1.PNG](proxyerror1.PNG)
