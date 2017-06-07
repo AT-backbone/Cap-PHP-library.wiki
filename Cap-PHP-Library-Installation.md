@@ -51,10 +51,10 @@ Ask your network administrator for the configuration and save it under the Webse
 
  _Error: HTTP Error: Couldn't open socket connection to server_ 
 :  
-**Proxyserver Address or Port false**
+**Proxy Host or Proxy Port false**
 
  _407 Proxy Authentication Required
 :  
-**Proxyserver Username or Password false**
+**Proxy Username or Proxy Password false**
 
 ***
