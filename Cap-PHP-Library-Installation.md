@@ -45,6 +45,11 @@ Download XAMPP for Linux with Version 5.6.23 32bit or 64bit depending on your OS
 
 Ask your network administrator for the configuration and save it under the Webservice configuration tab.
 
+***
+
+
 **possible Errors:**
-_Error: HTTP Error: Couldn't open socket connection to server _: Proxyserver Address or Port false
+
+_Error: HTTP Error: Couldn't open socket connection to server _
+ Proxyserver Address or Port false
 
