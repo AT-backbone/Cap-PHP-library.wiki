@@ -49,8 +49,9 @@ Ask your network administrator for the configuration and save it under the Webse
 
 **possible Errors:**
 
-_> Error: HTTP Error: Couldn't open socket connection to server _
- **Proxyserver Address or Port false**
+_ Error: HTTP Error: Couldn't open socket connection to server _
+:  
+**Proxyserver Address or Port false**
 
 
 ***
