@@ -49,7 +49,7 @@ Ask your network administrator for the configuration and save it under the Webse
 
 **possible Errors:**
 
-_Error: HTTP Error: Couldn't open socket connection to server _
+_> Error: HTTP Error: Couldn't open socket connection to server _
  **Proxyserver Address or Port false**
 
 
