@@ -47,11 +47,14 @@ Ask your network administrator for the configuration and save it under the Webse
 
 
 
-**possible Errors:**
+**possible Proxy Configuration-Errors:**
 
  _Error: HTTP Error: Couldn't open socket connection to server_ 
 :  
 **Proxyserver Address or Port false**
 
+ _407 Proxy Authentication Required
+:  
+**Proxyserver Username or Password false**
 
 ***
